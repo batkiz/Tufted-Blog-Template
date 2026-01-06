@@ -23,6 +23,8 @@
     "/assets/tufted.css",
     "/assets/custom.css",
   ),
+  head-elements: (),
+  footer-elements: (),
   content,
 ) = {
   // Apply styling
@@ -46,6 +48,15 @@
         for (css-link) in css {
           html.link(rel: "stylesheet", href: css-link)
         }
+
+        // essential head scripts
+        html.script(src: "/assets/copy-code.js")
+        html.script(src: "/assets/line-numbers.js")
+        html.script(src: "/assets/format-headings.js")
+        // Custom head elements
+        for element in head-elements {
+          element
+        }
       })
 
       // Body
@@ -57,6 +68,13 @@
         html.article(
           html.section(content),
         )
+      })
+
+      html.footer({
+        // Custom footer elements
+        for element in footer-elements {
+          element
+        }
       })
     },
   )
