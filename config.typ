@@ -1,4 +1,4 @@
-#import "@preview/tufted:0.1.0"
+#import "pkg/tufted/tufted.typ"
 
 #let template = tufted.tufted-web.with(
   // 你可以在 header-links 中修改网站上方的导航栏都包含哪些页面
@@ -12,4 +12,4 @@
   ),
   lang: "zh",
   title: "Tufted Blog Template",  // 你的网站在浏览器中显示的标题
-)
+  )
